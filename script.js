@@ -1,4 +1,4 @@
-// --- DATA SOAL BARU ---
+// --- DATA SOAL BARU (DIPERBAIKI) ---
 const rawQuestions = [
     { 
         q: "Kenapa zombie kalau nyerang bareng-bareng?", 
@@ -42,12 +42,14 @@ const rawQuestions = [
         a: 1,
         emoji: "👨‍👧‍👦" 
     },
+    // --- BAGIAN YANG DIPERBAIKI ADA DI BAWAH INI ---
     { 
         q: "Hewan apa yang suka bohong?", 
-        options: ["Kucing", "Anjing", "Ular", "PHPanda"], 
-        correct: 3,
+        opts: ["Kucing", "Anjing", "Ular", "PHPanda"], // Sebelumnya tertulis 'options'
+        a: 3, // Sebelumnya tertulis 'correct'
         emoji: "🐼"
     },
+    // -----------------------------------------------
     { 
         q: "Ikan apa yang suka berhenti?", 
         opts: ["Ikan mas", "Ikan pause", "Ikan lele", "Ikan parkir"], 
@@ -413,4 +415,5 @@ function triggerConfetti() {
         if (active) requestAnimationFrame(render);
     }
     render();
+
 }
