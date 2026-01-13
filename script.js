@@ -1,94 +1,250 @@
-// --- DATA SOAL BARU (DIPERBAIKI) ---
+/* --- SCRIPT.JS FINAL VERSION (ULTIMATE) --- */
+
+// --- DATABASE SOAL LENGKAP (GABUNGAN SEMUA KATEGORI) ---
 const rawQuestions = [
+    // --- PAKET 1: ORIGINAL & FIX ---
     { 
         q: "Kenapa zombie kalau nyerang bareng-bareng?", 
-        opts: ["Biar rame", "Takut sendirian", "Karena kalau sendiri namanya zomblo.", "Lagi reuni"],
-        a: 2,
-        emoji: "🧟" 
+        opts: ["Biar rame", "Takut sendirian", "Karena kalau sendiri namanya zomblo", "Lagi reuni"],
+        a: 2, emoji: "🧟" 
     },
     { 
-        q: "Hewan apa yang paling sederhana?", 
-        opts: ["Kucing", "Ala kadal-nya", "Ayam", "Cacing"],
-        a: 1,
-        emoji: "🦎" 
+        q: "Cecak, cecak apa yang bisa bikin mati?", 
+        opts: ["Cecak ketimpa lemari", "Cecak digigit ular", "Cecak napas liat senyum kamu", "Cecak keselek batako"],
+        a: 2, emoji: "🦎" 
     },
     { 
         q: "Kenapa dokter bedah saat operasi selalu memakai masker?", 
-        opts: ["Biar kelihatan profesional", "Menghindari bau ruang operasi", "Supaya kalau gagal, nggak dikenali pasien.", "Biar nggak ketularan jomblo"],
-        a: 2,
-        emoji: "😷" 
+        opts: ["Biar kelihatan profesional", "Menghindari bau ruang operasi", "Supaya kalau gagal, nggak dikenali pasien", "Biar nggak ketularan jomblo"],
+        a: 2, emoji: "😷" 
     },
     { 
-        q: "Cermin, cermin apa yang bikin senyum?", 
-        opts: ["Cermin kamar", "Cermin mobil", "Cermin toko", "Cermin pas lihat kamu"],
-        a: 3,
-        emoji: "🪞" 
-    },
-    { 
-        q: "Es, es apa yang bikin adem di hati?", 
-        opts: ["Es batu", "Es teh", "Es krim", "Es kamu senyum ke aku"],
-        a: 3,
-        emoji: "👟" 
-    },
-    { 
-        q: "Tiang, tiang apa yang paling enak?", 
-        opts: ["Tiang listrik", "Tiang bendera", "Tiang-tiang mikirin kamu.", "Tiang jemuran tetangga"],
-        a: 2,
-        emoji: "💈" 
-    },
-    { 
-        q: "Ayah Budi punya 5 anak: Nini, Nunu, Nana, Nene. Siapa anak kelima?", 
-        opts: ["Nono", "Budi", "Tidak ada", "Ani"], 
-        a: 1,
-        emoji: "👨‍👧‍👦" 
-    },
-    { 
-        q: "Penyanyi yang rambutnya gak lurus?", 
-        opts: ["Ayu Ting Ting", "Keriting Dayanti", "Ari Lasso", "Isyana"],
-        a: 1,
-        emoji: "🎤"
-    },
-    { 
-        q: "Pintu apa yang didorong sepuluh orang pun tidak akan terbuka?", 
-        opts: ["Pintu besi", "Pintu hati", "Pintu yang ada tulisan 'TARIK'", "Pintu terkunci"], 
-        a: 2,
-        emoji: "🚪" 
-    },
-    { 
-        q: "Penyanyi luar negeri yang suka sepedaan?", 
-        opts: ["Justin Bibir", "Selena Gowes", "Ariana Grende", "Taylor Sweet"], 
-        a: 1,
-        emoji: "🚲" 
-    },
-    { 
-        q: "Apa bahasa Jepang-nya 'Saya dicopet'?",
-        opts: ["Takusidoku", "Sakukudiraba", "Yamete Kudasai", "Kurasa Takada"],
-        a: 1,
-        emoji: "👜" 
-    },
-    { 
-        q: "Pocong apa yang paling jadi favorit ibu-ibu?", 
-        opts: ["Pocong Mumun", "Pocongan harga", "Pocong Junaedi", "Pocong rambut panjang"], 
-        a: 1,
-        emoji: "👻" 
-    },
-    { 
-        q: "Ada 1 kilo kapuk dan 1 kilo besi. Jika dijatuhkan ke kaki, mana yang lebih sakit?", 
-        opts: ["Besi", "Kapuk", "Sama saja", "Kaki-nya"], 
-        a: 3,
-        emoji: "🦶" 
+        q: "Hewan apa yang suka bohong?", 
+        opts: ["Kucing", "Anjing", "Ular", "PHPanda"], 
+        a: 3, emoji: "🐼"
     },
     { 
         q: "Kenapa dalang selalu bawa keris pas pertunjukan wayang?",
         opts: ["Buat jaga diri", "Aksesori wajib", "Karena kalau bawa kompor, istrinya gak bisa masak", "Biar sakti"],
-        a: 3,
-        emoji: "🧠"  
+        a: 2, emoji: "🧠" // FIX: Jawaban lucu (indeks 2)
     },
     { 
         q: "Kenapa senyum kamu itu berbahaya?", 
         opts: ["Karena manis", "Karena bikin salah fokus", "Karena nyebar virus senang", "Semua benar"], 
-        a: 2,
-        emoji: "🎭" 
+        a: 3, emoji: "😊" // FIX: Jawaban gombal maut (indeks 3)
+    },
+    { 
+        q: "Cermin, cermin apa yang bikin senyum?", 
+        opts: ["Cermin kamar", "Cermin mobil", "Cermin toko", "Cermin pas lihat kamu"], 
+        a: 3, emoji: "🪞" 
+    },
+    { 
+        q: "Tiang, tiang apa yang paling enak?", 
+        opts: ["Tiang listrik", "Tiang bendera", "Tiang-tiang mikirin kamu", "Tiang jemuran tetangga"], 
+        a: 2, emoji: "💈" 
+    },
+
+    // --- PAKET 2: GOMBAL MAUT ---
+    { 
+        q: "Apa bedanya kamu sama modem?", 
+        opts: ["Modem bikin lemot", "Modem terkoneksi internet, kamu terkoneksi hatiku", "Sama-sama panas", "Modem bisa rusak"],
+        a: 1, emoji: "📶" 
+    },
+    { 
+        q: "Kopi, kopi apa yang paling manis?", 
+        opts: ["Kopi susu gula aren", "Kopilih aku jadi pasanganmu", "Kopi luwak", "Kopi tubruk"],
+        a: 1, emoji: "☕" 
+    },
+    { 
+        q: "Bis, bis apa yang paling membahagiakan?", 
+        opts: ["Bis kota", "Biskuit", "Bis-a menikah sama kamu", "Bis antar kota"],
+        a: 2, emoji: "🚌" 
+    },
+    { 
+        q: "Kipas, kipas apa yang paling ditunggu cewek?", 
+        opts: ["Kipas angin", "Kipastian", "Kipas sate", "Kipasan duit"],
+        a: 1, emoji: "🌬️" 
+    },
+    { 
+        q: "Awan, awan apa yang bikin seneng?", 
+        opts: ["Awan Cerah", "Awanna be with you", "Awan Kinton", "Awannya mendung tapi ada kamu"],
+        a: 1, emoji: "☁️" 
+    },
+    { 
+        q: "Cuka, cuka apa yang paling manis?", 
+        opts: ["Cuka apel", "Cuka pempek", "Cuka sama kamu (Suka sama kamu)", "Cuka dapur"],
+        a: 2, emoji: "🍶" 
+    },
+    { 
+        q: "Tinta, tinta apa yang tidak bisa luntur?", 
+        opts: ["Tinta permanen", "Tinta cumi", "Tintaku padamu", "Tinta stempel"],
+        a: 2, emoji: "🖋️" 
+    },
+
+    // --- PAKET 3: LOGIKA RECEH ---
+    { 
+        q: "Seorang pria terjebak di gedung terbakar. Pintu 1 api, Pintu 2 pembunuh, Pintu 3 singa tak makan 3 tahun. Lewat mana?", 
+        opts: ["Pintu 1", "Pintu 2", "Pintu 3", "Diam di tempat"],
+        a: 2, emoji: "🦁" 
+    },
+    { 
+        q: "Jika merebus 1 telur butuh 10 menit, berapa lama merebus 5 telur bersamaan?", 
+        opts: ["50 menit", "10 menit", "5 menit", "25 menit"],
+        a: 1, emoji: "🥚" 
+    },
+    { 
+        q: "Benda apa yang milikmu, tapi lebih sering dipakai orang lain?", 
+        opts: ["Uang", "Baju", "Nama", "Hape"],
+        a: 2, emoji: "🏷️" 
+    },
+    { 
+        q: "Apa yang selalu datang, tapi tidak pernah sampai?", 
+        opts: ["Jodoh", "Paket kurir", "Gaji", "Besok"],
+        a: 3, emoji: "📅" 
+    },
+    { 
+        q: "Bapaknya Roni punya 3 anak: Satu, Dua. Siapa nama anak ketiga?", 
+        opts: ["Tiga", "Budi", "Roni", "Empat"],
+        a: 2, emoji: "👦" 
+    },
+    { 
+        q: "Apa yang naik tapi nggak bisa turun?", 
+        opts: ["Tangga", "Gaji", "Umur", "Pesawat"],
+        a: 2, emoji: "👴" 
+    },
+    { 
+        q: "Ada 1 kg kapuk dan 1 kg besi. Dijatuhkan ke kaki, mana yang lebih sakit?", 
+        opts: ["Besi", "Kapuk", "Sama saja", "Kaki-nya"],
+        a: 3, emoji: "🦶" 
+    },
+    { 
+        q: "Benda apa yang dipotong malah semakin tinggi?", 
+        opts: ["Tali", "Celana panjang", "Rambut", "Tiang bendera"],
+        a: 1, emoji: "👖" 
+    },
+    { 
+        q: "Kata apa yang jika dibaca terbalik menjadi rusak?", 
+        opts: ["KASUR", "RUSAK", "KOPI", "BATU"],
+        a: 0, emoji: "🛏️" 
+    },
+    { 
+        q: "Pintu apa yang didorong sepuluh orang pun tidak akan terbuka?", 
+        opts: ["Pintu besi", "Pintu hati", "Pintu yang ada tulisan 'TARIK'", "Pintu terkunci"],
+        a: 2, emoji: "🚪" 
+    },
+
+    // --- PAKET 4: LUCU NGAKAK ---
+    { 
+        q: "Kenapa nyamuk bunyinya 'nging nging'?", 
+        opts: ["Lagi nyanyi", "Karena ngisep darah, kalau ngisep bensin bunyinya 'brum brum'", "Meniru lebah", "Suara sayap"],
+        a: 1, emoji: "🦟" 
+    },
+    { 
+        q: "Buah, buah apa yang durhaka?", 
+        opts: ["Melon Kundang", "Buah simalakama", "Jambu monyet", "Durian runtuh"],
+        a: 0, emoji: "🍈" 
+    },
+    { 
+        q: "Hewan apa yang paling hening?", 
+        opts: ["Kura-kura", "Ikan", "Semut-a diem", "Kucing tidur"],
+        a: 2, emoji: "🤫" 
+    },
+    { 
+        q: "Penyanyi luar negeri yang suka sepedaan?", 
+        opts: ["Justin Bibir", "Selena Gowes", "Ariana Grende", "Taylor Sweet"], 
+        a: 1, emoji: "🚲" 
+    },
+    { 
+        q: "Kenapa di keyboard komputer ada tulisan 'ENTER'?", 
+        opts: ["Biar keren", "Singkatan English", "Karena kalau 'ENTAR', programnya gak jalan-jalan", "Memang dari sananya"],
+        a: 2, emoji: "⌨️" 
+    },
+    { 
+        q: "Sayur, sayur apa yang bisa nelpon?", 
+        opts: ["Wortel", "Kol", "Bro-call-i", "Bayam"],
+        a: 1, emoji: "📞" 
+    },
+    { 
+        q: "Kenapa superman baju lambangnya huruf 'S'?", 
+        opts: ["Karena Superman", "Kalau 'M' jadi Mas-mas jawa", "Kalau 'XL' kegedean", "Singkatan Super"],
+        a: 2, emoji: "🦸" 
+    },
+    { 
+        q: "Kenapa pohon kelapa di depan rumah harus ditebang?", 
+        opts: ["Menghalangi jalan", "Takut tumbang", "Soalnya kalau dicabut berat", "Biar terang"],
+        a: 2, emoji: "🌴" 
+    },
+    { 
+        q: "Sapi, sapi apa yang bisa nempel di tembok?", 
+        opts: ["Sapiderman", "Sapi lem", "Stiker sapi", "Sapi cicak"],
+        a: 0, emoji: "🐄" 
+    },
+    { 
+        q: "Kecil, item, keringetan. Apa hayo?", 
+        opts: ["Semut lagi push-up", "Kecoa lari", "Lalat olahraga", "Orang-orangan sawah"],
+        a: 0, emoji: "🐜" 
+    },
+
+    // --- PAKET 5: ABSURD LEVEL DEWA ---
+    { 
+        q: "Kenapa mayat dibungkus kain putih?", 
+        opts: ["Biar seram", "Supaya suci", "Kalau pakai kain batik ntar dikira mau kondangan", "Sudah tradisi"],
+        a: 2, emoji: "👻" 
+    },
+    { 
+        q: "Kenapa ayam kalau berkokok matanya merem?", 
+        opts: ["Karena silau", "Sudah hafal teksnya", "Menghayati lagu", "Ngantuk berat"],
+        a: 1, emoji: "🐓" 
+    },
+    { 
+        q: "Kenapa di rel kereta api ditaruh batu kerikil?", 
+        opts: ["Biar keretanya nggak sakit", "Hiasan doang", "Supaya kuat", "Soalnya kalau ditaruh roti nanti dimakan semut"],
+        a: 3, emoji: "🚂" 
+    },
+    { 
+        q: "Kenapa kambing baunya nggak enak?", 
+        opts: ["Karena jarang mandi", "Karena makannya rumput", "Karena keteknya ada 4", "Takdir Ilahi"],
+        a: 2, emoji: "🐐" 
+    },
+    { 
+        q: "Telur, telur apa yang paling sangar?", 
+        opts: ["Telur dadar", "Telur mata sapi", "Telur buaya", "Telur asin (Ada tatonya)"],
+        a: 3, emoji: "🥚" 
+    },
+    { 
+        q: "Apa persamaannya tukang soto sama tukang sate?", 
+        opts: ["Sama-sama enak", "Sama-sama cari uang", "Sama-sama nggak jual nasi goreng", "Sama-sama pakai gerobak"],
+        a: 2, emoji: "🍡" 
+    },
+    { 
+        q: "Gajah, gajah apa yang belalainya pendek?", 
+        opts: ["Gajah kecil", "Gajah pesek", "Gajah duduk", "Gajah Afrika"],
+        a: 1, emoji: "🐘" 
+    },
+    { 
+        q: "Apa bahasa Cinanya 'anak kecil terpeleset'?", 
+        opts: ["Ching Thau Pao", "Licin Tong", "Sakit Aww", "Jatuh Cing"],
+        a: 1, emoji: "🤕" 
+    },
+    { 
+        q: "Lampu, lampu apa yang kalau dipecahin keluar orangnya?", 
+        opts: ["Lampu Aladin", "Lampu taman", "Lampu tetangga", "Lampu merah"],
+        a: 2, emoji: "💡" 
+    },
+    { 
+        q: "Huruf apa yang paling kedinginan?", 
+        opts: ["Huruf B", "Huruf I", "Huruf Z", "Huruf S"],
+        a: 0, emoji: "🥶" 
+    },
+    { 
+        q: "Kenapa matahari tenggelam?", 
+        opts: ["Karena ngantuk", "Karena nggak bisa berenang", "Dipanggil ibunya", "Bumi berputar"],
+        a: 1, emoji: "🌅" 
+    },
+    { 
+        q: "Siapa yang potong rambut tiap hari tapi tidak botak-botak?", 
+        opts: ["Tukang pangkas rambut", "Orang sakti", "Pesulap merah", "Dedy Corbuzier"],
+        a: 0, emoji: "💇‍♂️" 
     }
 ];
 
@@ -98,7 +254,7 @@ const STATE = {
     index: 0,
     questions: [],
     streak: 0,
-    maxQuestions: 15, // Menggunakan semua 15 soal
+    maxQuestions: 20, // Menampilkan 20 soal per sesi (bisa diubah)
     timer: null,
     timeLeft: 15,
     soundOn: true
@@ -120,7 +276,7 @@ function playSfx(type) {
     const now = audioCtx.currentTime;
 
     if (type === 'correct') {
-        osc.type = 'square'; // Chiptune sound
+        osc.type = 'square';
         osc.frequency.setValueAtTime(600, now);
         osc.frequency.exponentialRampToValueAtTime(1200, now + 0.1);
         gainNode.gain.setValueAtTime(0.1, now);
@@ -171,16 +327,18 @@ function toggleSound() {
 // --- DOM HELPER ---
 const getEl = (id) => document.getElementById(id);
 
-// --- BACKGROUND FLOATING ITEMS (SHAPES & EMOJIS) ---
+// --- BACKGROUND FLOATING ITEMS ---
 const emojis = ['🍌', '🤪', '🍕', '⭐', '❓', '🤡', '🤣', '💣', '💥'];
 const shapes = ['shape-circle', 'shape-square', 'shape-triangle'];
 const bgContainer = getEl('bg-elements');
+
+// Reset container untuk mencegah duplikasi jika reload
+bgContainer.innerHTML = '';
 
 for(let i=0; i<15; i++) {
     const el = document.createElement('div');
     el.className = 'float-item';
     
-    // Randomly choose between emoji or shape
     if (Math.random() > 0.5) {
         el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
         el.classList.add('float-emoji');
@@ -189,7 +347,7 @@ for(let i=0; i<15; i++) {
     }
 
     el.style.left = Math.random() * 100 + '%';
-    el.style.animationDuration = (Math.random() * 15 + 10) + 's'; // Slower float
+    el.style.animationDuration = (Math.random() * 15 + 10) + 's';
     el.style.animationDelay = (Math.random() * 10) + 's';
     bgContainer.appendChild(el);
 }
@@ -204,10 +362,9 @@ function startGame() {
     STATE.score = 0;
     STATE.index = 0;
     STATE.streak = 0;
-    // Shuffle and pick
+    // Mengacak soal dari database lengkap dan mengambil sesuai maxQuestions
     STATE.questions = [...rawQuestions].sort(() => 0.5 - Math.random()).slice(0, STATE.maxQuestions);
     
-    // Clear confetti
     const canvas = getEl('confetti');
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0,0, canvas.width, canvas.height);
@@ -218,19 +375,17 @@ function startGame() {
 }
 
 function loadQuestion() {
-    if (STATE.index >= STATE.maxQuestions) {
+    if (STATE.index >= STATE.questions.length) {
         endGame();
         return;
     }
 
     const q = STATE.questions[STATE.index];
-    getEl('q-indicator').innerText = `${STATE.index + 1}/${STATE.maxQuestions}`;
+    getEl('q-indicator').innerText = `${STATE.index + 1}/${STATE.questions.length}`;
     getEl('score-display').innerText = STATE.score;
     getEl('q-text').innerText = q.q;
-    
     getEl('mascot-game').innerText = q.emoji || "🤔";
 
-    // Options
     const optsContainer = getEl('options-container');
     optsContainer.innerHTML = '';
     
@@ -242,7 +397,6 @@ function loadQuestion() {
         optsContainer.appendChild(btn);
     });
 
-    // Combo UI
     const comboBadge = getEl('combo-badge');
     if (STATE.streak > 1) {
         comboBadge.innerText = `COMBO x${STATE.streak}! 🔥`;
@@ -259,6 +413,8 @@ function startTimer() {
     STATE.timeLeft = 15;
     const timerBar = getEl('timer-bar');
     timerBar.className = 'timer-bar';
+    timerBar.style.width = '100%';
+    timerBar.classList.remove('danger');
     
     STATE.timer = setInterval(() => {
         STATE.timeLeft -= 0.1;
@@ -314,7 +470,7 @@ function checkAnswer(selected, correct, btn) {
     } else {
         btn.classList.add('wrong');
         btn.innerHTML += ' ❌';
-        allBtns[correct].classList.add('correct');
+        if(allBtns[correct]) allBtns[correct].classList.add('correct');
         
         STATE.streak = 0;
         playSfx('wrong');
@@ -348,20 +504,23 @@ function endGame() {
     const el = getEl('final-score');
     const step = Math.ceil(final / 50);
     
-    const anim = setInterval(() => {
-        temp += step;
-        if (temp >= final) {
-            temp = final;
-            clearInterval(anim);
-            triggerConfetti();
-        }
-        el.innerText = temp;
-    }, 20);
+    if (final === 0) el.innerText = 0;
+    else {
+        const anim = setInterval(() => {
+            temp += step;
+            if (temp >= final) {
+                temp = final;
+                clearInterval(anim);
+                triggerConfetti();
+            }
+            el.innerText = temp;
+        }, 20);
+    }
 
     const msgEl = getEl('result-msg');
-    if (final > 150) {
-        msgEl.innerText = "LEGEND RECEH 👑 Lawakanmu resmi naik kelas elit.";
-    } else if (final > 80) {
+    if (final > 300) {
+        msgEl.innerText = "SULTAN RECEH 👑 Lawakanmu resmi naik kelas elit!";
+    } else if (final > 150) {
         msgEl.innerText = "GOKIL 😂 Bakat recehmu mulai bikin orang ketagihan!";
     } else {
         msgEl.innerText = "Hmm 🤔 Masih anget… coba isi ulang micin dulu!";
@@ -413,6 +572,4 @@ function triggerConfetti() {
         if (active) requestAnimationFrame(render);
     }
     render();
-
 }
-
