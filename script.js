@@ -7,9 +7,9 @@ const rawQuestions = [
         emoji: "🧟" 
     },
     { 
-        q: "Cecak, cecak apa yang bisa bikin mati?", 
-        opts: ["Cecak ketimpa lemari", "Cecak digigit ular", "Cecak napas liat senyum kamu.", "Cecak keselek batako"],
-        a: 2,
+        q: "Hewan apa yang paling sederhana?", 
+        opts: ["Kucing", "Ala kadal-nya", "Ayam", "Cacing"],
+        a: 1,
         emoji: "🦎" 
     },
     { 
@@ -42,19 +42,17 @@ const rawQuestions = [
         a: 1,
         emoji: "👨‍👧‍👦" 
     },
-    // --- BAGIAN YANG DIPERBAIKI ADA DI BAWAH INI ---
     { 
-        q: "Hewan apa yang suka bohong?", 
-        opts: ["Kucing", "Anjing", "Ular", "PHPanda"], // Sebelumnya tertulis 'options'
-        a: 3, // Sebelumnya tertulis 'correct'
-        emoji: "🐼"
-    },
-    // -----------------------------------------------
-    { 
-        q: "Ikan apa yang suka berhenti?", 
-        opts: ["Ikan mas", "Ikan pause", "Ikan lele", "Ikan parkir"], 
+        q: "Penyanyi yang rambutnya gak lurus?", 
+        opts: ["Ayu Ting Ting", "Keriting Dayanti", "Ari Lasso", "Isyana"],
         a: 1,
-        emoji: "🐋" 
+        emoji: "🎤"
+    },
+    { 
+        q: "Pintu apa yang didorong sepuluh orang pun tidak akan terbuka?", 
+        opts: ["Pintu besi", "Pintu hati", "Pintu yang ada tulisan 'TARIK'", "Pintu terkunci"], 
+        a: 2,
+        emoji: "🚪" 
     },
     { 
         q: "Penyanyi luar negeri yang suka sepedaan?", 
@@ -75,22 +73,22 @@ const rawQuestions = [
         emoji: "👻" 
     },
     { 
-        q: "Ayam, ayam apa yang paling besar?", 
-        opts: ["Ayam raksasa", "Ayam Semesta", "Ayam kampus", "Ayam selimut"], 
-        a: 1,
-        emoji: "🐔" 
+        q: "Ada 1 kilo kapuk dan 1 kilo besi. Jika dijatuhkan ke kaki, mana yang lebih sakit?", 
+        opts: ["Besi", "Kapuk", "Sama saja", "Kaki-nya"], 
+        a: 3,
+        emoji: "🦶" 
     },
     { 
-        q: "Kenapa orang sering lupa niat awal?",
-        opts: ["Kurang fokus", "Terlalu banyak pikiran", "Kecapean", "Otaknya auto skip"],
+        q: "Kenapa dalang selalu bawa keris pas pertunjukan wayang?",
+        opts: ["Buat jaga diri", "Aksesori wajib", "Karena kalau bawa kompor, istrinya gak bisa masak", "Biar sakti"],
         a: 3,
         emoji: "🧠"  
     },
     { 
         q: "Kenapa senyum kamu itu berbahaya?", 
         opts: ["Karena manis", "Karena bikin salah fokus", "Karena nyebar virus senang", "Semua benar"], 
-        a: 3,
-        emoji: "😊" 
+        a: 2,
+        emoji: "🎭" 
     }
 ];
 
@@ -417,3 +415,4 @@ function triggerConfetti() {
     render();
 
 }
+
